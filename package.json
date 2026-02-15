@@ -1,19 +1,13 @@
 {
-  "name": "ver1.0",
-  "version": "1.0.0",
-  "description": "Smart Business Expense Tracker System with simulated QR/UPI payments and real-time expense analytics.",
-  "main": "script.js",
+  "name": "sbets",
+  "version": "2.0.0",
+  "description": "An expense book for UPI payments that stays in your browser",
+  "type": "module",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "npx --yes serve .",
+    "test": "node --test"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "body-parser": "^2.2.2",
-    "cors": "^2.8.6",
-    "express": "^5.2.1"
-  }
+  "license": "MIT",
+  "engines": { "node": ">=20" }
 }

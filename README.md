@@ -1,75 +1,47 @@
-# 💳 SBETS — Smart Business Expense Tracker System
+# SBETS
 
-A full-stack personal and small-business expense tracking platform featuring simulated UPI/QR payment flows, automated merchant categorization, real-time analytics, and category-level budget management.
+An expense book for UPI payments. Scan the code before you pay, and the payment is in the book.
 
----
+**[Open the app](https://nodenexus.github.io/SBETS/)**
 
-## ⚡ Key Capabilities
+[![SBETS, shown in its browser demo](https://nodenexus.github.io/SBETS/preview.png)](https://nodenexus.github.io/SBETS/)
 
-- **Simulated QR / UPI Checkout:** Scan merchant QR codes with interactive payment flows and real-time category selection (Food, Transport, Utilities, Equipment, etc.).
-- **Spending Analytics & Insights:** Dynamic category breakdown, monthly expense trends, and instant budget utilization tracking.
-- **Category Budget Thresholds:** Set spending limits per category with visual progress alerts before you overspend.
-- **Transaction History:** Searchable, filterable transaction ledger with full editing and deletion support.
-- **Responsive UI:** Dark-mode fintech interface built with custom CSS animations and tactile feedback.
+## What it does
 
----
+- Reads UPI codes with the camera or from a pasted payment link, and fills in the shop, the amount and a category.
+- Opens your UPI app for the payment and keeps the entry ready until you come back.
+- Adds up each month in a chart, and warns before a budget is used up.
+- Searches, filters, and saves everything as a CSV file that a spreadsheet can open.
+- Works without a connection once it was open, and can be added to the home screen.
 
-## 📐 System Flow & Architecture
+## Run it
 
-```mermaid
-flowchart LR
-    QR["Merchant QR Code"] --> SCAN["Payment Scanner Flow"]
-    SCAN --> CAT["Category Override & Auto-Tagger"]
-    CAT --> TXN["Transaction Ledger Engine"]
-    TXN --> API["Express REST Server"]
-    TXN --> ANALYTICS["Chart.js Analytics Engine"]
-    TXN --> BUDGET["Category Budget Monitor"]
-    BUDGET -->|"Cap Exceeded"| ALERT["Visual Overspend Warning"]
-```
+1. Get the code:
+   ```bash
+   git clone https://github.com/NodeNexus/SBETS.git
+   cd SBETS
+   npx serve .
+   ```
+2. Open the address it prints. There is nothing to install and no server part. The camera needs https or `localhost`.
 
----
+## How it works
 
-## 🛠️ Tech Stack
+A UPI code is a link such as `upi://pay?pa=shop@bank&pn=Shop&am=120`. SBETS reads the name and the amount from it and guesses the category from the name. You see everything before it is saved.
 
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript (ES6+), Chart.js
-- **Backend:** Node.js, Express (`server.js`)
-- **API & Middleware:** Express JSON parser, CORS
-- **Storage:** LocalStorage client caching with backend REST endpoints
+## Tested
 
----
+12 tests for reading codes, money without rounding errors, months, budgets and CSV files.
 
-## 🚀 Quick Start
-
-### 1. Prerequisites
-- Node.js (v18 or higher recommended)
-
-### 2. Installation & Setup
 ```bash
-# Clone the repository
-git clone https://github.com/NodeNexus/SBETS.git
-cd SBETS
-
-# Install dependencies
-npm install
-
-# Start the Express server
-npm start
+node --test
 ```
 
-### 3. Open the Dashboard
-Navigate to `http://localhost:3000` (or `http://localhost:5000` depending on port configuration) in your browser.
+## Good to know
 
----
+- SBETS cannot see whether a payment went through. Save the entry after you paid.
+- The book is in one browser on one device. Save a CSV now and then as a backup.
+- Reading codes with the camera needs a browser with a barcode reader, such as Chrome on Android. Pasting a link works everywhere.
 
-## 📂 Project Structure
+## Licence
 
-```
-SBETS/
-├── index.html            # Main dashboard and payment interface
-├── script.js             # Client logic, payment simulation, and analytics
-├── styles.css            # Base stylesheet and layout
-├── enhancements.css      # Component styling and button interactions
-├── final-polish.css      # Typography and responsive layout polish
-├── server.js             # Express REST backend
-└── package.json          # Node dependencies and scripts
-```
+[MIT](LICENSE)
