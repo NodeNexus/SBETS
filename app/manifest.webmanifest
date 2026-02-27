@@ -1,0 +1,1 @@
+{ "name": "SBETS expense book", "short_name": "SBETS", "start_url": ".", "display": "standalone", "background_color": "#e9e6dc", "theme_color": "#20336b", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

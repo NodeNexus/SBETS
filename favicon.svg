@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#121317"/>
+  <!-- A "V" made of three connected nodes: Vaishnav / NodeNexus -->
+  <path d="M16 19 L32 46 L48 19" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="16" cy="19" r="7" fill="#FFFFFF"/>
+  <circle cx="48" cy="19" r="7" fill="#FFFFFF"/>
+  <circle cx="32" cy="46" r="8.5" fill="#8B7CFF" stroke="#121317" stroke-width="3"/>
+</svg>

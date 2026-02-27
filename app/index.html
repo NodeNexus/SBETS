@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SBETS: scan, pay, and it is in the book</title>
+<meta name="description" content="An expense book for UPI payments. It stays in your browser.">
+<meta name="theme-color" content="#20336b">
+<link rel="icon" href="icon.svg"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="cover">
+  <h1>SBETS</h1><p>Expense book for UPI payments</p>
+  <div class="row"><button id="scan" class="main">Scan a UPI code</button><button id="add">Write one in</button></div>
+</header>
+<main>
+  <section class="page totals" aria-label="Month">
+    <div class="month"><button id="previous" aria-label="Previous month">←</button><h2 id="month-name"></h2><button id="next" aria-label="Next month">→</button></div>
+    <p class="total" id="total"></p>
+    <figure id="chart"></figure>
+    <ul id="alerts"></ul>
+    <h3>Budgets</h3><div id="budgets"></div>
+  </section>
+  <section class="page" aria-label="Entries">
+    <div class="row filters"><input id="search" type="search" placeholder="Search" aria-label="Search entries"><select id="filter" aria-label="Category"><option value="">All categories</option></select></div>
+    <div class="scroll"><table><thead><tr><th>Date</th><th>Paid to</th><th class="number">Amount</th></tr></thead><tbody id="entries"></tbody></table></div>
+    <p id="empty" class="hint"></p>
+    <div class="row tools"><button id="export">Save as CSV</button><button id="import">Load CSV</button><button id="sample">Fill with sample entries</button><button id="clear">Erase the book</button></div>
+    <p class="hint">Your entries stay in this browser. Save a CSV now and then as a backup.</p>
+  </section>
+</main>
+<p id="message" role="status"></p>
+<input id="file" type="file" accept=".csv,text/csv" hidden>
+
+<dialog id="scanner">
+  <h2>Point at the code</h2>
+  <video id="camera" muted playsinline></video>
+  <p id="scan-help" role="status"></p>
+  <form id="paste"><label for="link">Or paste a payment link</label><div class="row"><input id="link" placeholder="upi://pay?pa=shop@bank&amp;pn=Shop"><button>Use</button></div></form>
+  <form method="dialog"><button>Cancel</button></form>
+</dialog>
+
+<dialog id="editor">
+  <form id="entry">
+    <h2 id="editor-title">New entry</h2>
+    <label for="merchant">Paid to</label><input id="merchant" name="merchant" maxlength="80" required>
+    <p id="upi" class="hint"></p>
+    <div class="pair"><div><label for="amount">Amount in ₹</label><input id="amount" name="amount" inputmode="decimal" required></div><div><label for="date">Date</label><input id="date" name="date" type="date" required></div></div>
+    <fieldset id="categories"><legend>Category</legend></fieldset>
+    <label for="note">Note</label><input id="note" name="note" maxlength="200">
+    <div class="row"><button class="main" id="save">Save</button><a id="pay" hidden>Open UPI app</a><button type="button" id="delete" hidden>Delete</button><button type="button" id="cancel">Cancel</button></div>
+    <p id="pay-help" class="hint" hidden>SBETS cannot see whether the payment went through. Come back and save the entry once it did.</p>
+  </form>
+</dialog>
+</body>
+</html>
