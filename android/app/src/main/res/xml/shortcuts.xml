@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:icon="@drawable/shortcut_scan" android:shortcutId="scan" android:shortcutLongLabel="@string/scan_long" android:shortcutShortLabel="@string/scan">
+        <intent android:action="io.github.nodenexus.sbets.SCAN" android:targetClass="io.github.nodenexus.sbets.MainActivity" android:targetPackage="io.github.nodenexus.sbets" />
+    </shortcut>
+    <shortcut android:icon="@drawable/shortcut_add" android:shortcutId="add" android:shortcutLongLabel="@string/add_long" android:shortcutShortLabel="@string/add">
+        <intent android:action="io.github.nodenexus.sbets.ADD" android:targetClass="io.github.nodenexus.sbets.MainActivity" android:targetPackage="io.github.nodenexus.sbets" />
+    </shortcut>
+</shortcuts>

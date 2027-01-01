@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Sbets" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:colorAccent">@color/gold</item>
+        <item name="android:windowSplashScreenBackground">@color/cloth</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/start</item>
+    </style>
+</resources>

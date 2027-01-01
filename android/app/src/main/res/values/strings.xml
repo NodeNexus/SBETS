@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">SBETS</string>
+    <string name="update_url" translatable="false">https://github.com/NodeNexus/SBETS/releases/latest/download/update.json</string>
+    <string name="share_label">Write in</string>
+    <string name="scan">Scan</string>
+    <string name="scan_long">Scan a UPI code</string>
+    <string name="add">Write in</string>
+    <string name="add_long">Write in a payment</string>
+    <string name="pay_with">Pay with</string>
+    <string name="no_app">There is no app for this on your phone.</string>
+    <string name="not_saved">The file could not be written there.</string>
+    <string name="install_allow">Allow SBETS to install its update, then go back.</string>
+    <string name="install_refused">Without that permission the phone does not install updates from SBETS.</string>
+    <string name="notify_refused">Notifications are off for SBETS. Switch them on in the settings of the phone.</string>
+    <string name="lock_title">Open your book</string>
+    <string name="locked">Your book is locked</string>
+    <string name="unlock">Open it</string>
+    <string name="old_text">SBETS draws its pages with the browser part of your phone, the “Android System WebView”. Yours is version %1$d, and SBETS needs %2$d or newer. An update from the Play Store is enough.</string>
+    <string name="old_button">Update it</string>
+    <string name="channel_bills">Bills</string>
+    <string name="due_one">%1$s is due today</string>
+    <string name="due_many">%1$d bills are due today</string>
+    <string name="due_open">Open your book to see them.</string>
+    <string name="widget_name">What is safe to spend</string>
+    <string name="widget_about">The amount for today, and a button to scan</string>
+    <string name="widget_safe">Safe to spend today</string>
+    <string name="widget_over">Over for today by</string>
+    <string name="widget_spent">Spent in %1$s</string>
+    <string name="widget_month">%1$s spent in %2$s</string>
+    <string name="widget_no_limit">Set a monthly limit to plan your days</string>
+    <string name="widget_sample">₹12,128 spent in January</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/cloth" android:clickable="true" android:focusable="true">
+    <View android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginHorizontal="14dp" android:layout_marginVertical="44dp" android:background="@drawable/seam" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center_horizontal" android:orientation="vertical" android:padding="40dp">
+        <ImageView android:layout_width="40dp" android:layout_height="40dp" android:importantForAccessibility="no" android:src="@drawable/ic_lock" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="28dp" android:gravity="center" android:text="@string/locked" android:textColor="#FFFFFF" android:textSize="22sp" />
+        <Button android:id="@+id/unlock" style="@style/GoldButton" android:text="@string/unlock" />
+    </LinearLayout>
+</FrameLayout>

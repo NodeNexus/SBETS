@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cloth">#A3141B</color>
+    <color name="gold">#F5A50A</color>
+    <color name="paper">#FFFFFF</color>
+    <color name="page_light">#FFFFFF</color>
+    <color name="page_dark">#151116</color>
+    <color name="page">@color/page_light</color>
+</resources>

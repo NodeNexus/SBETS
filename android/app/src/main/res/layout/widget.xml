@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_cloth"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="20dp"
+    android:paddingEnd="16dp"
+    android:theme="@style/Widget.Sbets">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView android:id="@+id/widget_label" style="@style/WidgetSmall" android:text="@string/widget_safe" />
+        <TextView
+            android:id="@+id/widget_amount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autoSizeMaxTextSize="32sp"
+            android:autoSizeMinTextSize="18sp"
+            android:autoSizeTextType="uniform"
+            android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="₹194"
+            android:textColor="#FFFFFF"
+            android:textSize="32sp" />
+        <TextView android:id="@+id/widget_more" style="@style/WidgetSmall" android:text="@string/widget_sample" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/widget_add"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/round_paper"
+        android:contentDescription="@string/add_long"
+        android:padding="12dp"
+        android:src="@drawable/ic_add" />
+    <ImageView
+        android:id="@+id/widget_scan"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="10dp"
+        android:background="@drawable/round_gold"
+        android:contentDescription="@string/scan_long"
+        android:padding="14dp"
+        android:src="@drawable/ic_scan_dark" />
+</LinearLayout>
