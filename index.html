@@ -25,11 +25,19 @@
 <nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/SBETS">GitHub</a></nav>
 </header>
 <main id="main">
-<div class="hero wrap"><h1>SBETS</h1><p class="lead">An expense book for UPI payments. Scan the code before you pay, and the payment is in the book.</p><div class="actions"><a class="pill dark" href="https://github.com/NodeNexus/SBETS">See the code</a><a class="pill" href="#build">Run it yourself</a><a class="pill" href="app/index.html">Open the app</a></div></div>
-<section class="wrap demo-app" id="demo" aria-label="Demo"><div class="frame-bar"><p>This is the complete app. Your entries stay in this browser. &quot;Fill with sample entries&quot; shows it with data.</p><a class="pill" href="app/index.html">Open full screen</a></div><iframe class="app-frame" src="app/index.html" title="SBETS" loading="lazy"></iframe></section>
+<div class="hero wrap"><h1>SBETS</h1><p class="lead">An expense book for UPI payments. Scan the code before you pay, and the payment is in the book.</p><div class="actions"><a class="pill dark" href="app/index.html">Open the app</a><a class="pill" href="#android">Android app</a><a class="pill" href="https://github.com/NodeNexus/SBETS">See the code</a></div></div>
+<section class="wrap demo-app" id="demo" aria-label="Demo"><div class="frame-bar"><p>This is the complete app. Your entries stay in this browser. &quot;Look around with sample entries&quot; shows it with data.</p><a class="pill" href="app/index.html">Open full screen</a></div><iframe class="app-frame" src="app/index.html" title="SBETS" loading="lazy" allow="camera; clipboard-read; clipboard-write"></iframe></section>
 <section class="part wrap">
 <div class="side"><h2>What it does</h2></div>
-<div><ul class="lines"><li>Reads UPI codes with the camera or from a pasted payment link, and fills in the shop, the amount and a category.</li><li>Opens your UPI app for the payment and keeps the entry ready until you come back.</li><li>Adds up each month in a chart, and warns before a budget is used up.</li><li>Searches, filters, and saves everything as a CSV file that a spreadsheet can open.</li><li>Works without a connection once it was open, and can be added to the home screen.</li></ul></div>
+<div><ul class="lines"><li>Reads UPI links and Bharat QR codes with the camera or from a picture, opens your UPI app with the amount filled in, and writes the payment down when you are back.</li><li>Tells you every day what is safe to spend. It keeps the money for open bills aside and divides the rest over the days that are left.</li><li>Remembers rent, recharges, subscriptions and a salary, and notices payments that come back every month.</li><li>Splits a payment with friends, counts who owes whom, and shows a UPI code to collect it.</li><li>Reads the messages of your bank, or a statement as a CSV file, so you type less.</li><li>Shows months, weekdays and shops, and what changed against the months before.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>On the phone</h2></div>
+<div class="shots first"><figure><div class="tall"><img src="pictures/entries.webp" width="720" height="1561" alt="The entries of a month, one day after the other" loading="lazy"><img src="pictures/plan.webp" width="720" height="1561" alt="The plan: a limit for the month, budgets and bills" loading="lazy"><img src="pictures/insights.webp" width="720" height="1561" alt="The insights in the dark theme, with a chart of six months" loading="lazy"></div><figcaption>The entries, the plan for the month, and the insights in the dark theme.</figcaption></figure></div>
+</section>
+<section class="part wrap" id="android">
+<div class="side"><h2>The Android app</h2></div>
+<div><ul class="lines"><li>A widget with what is safe to spend today, and a &quot;Scan&quot; tile next to the torch.</li><li>A notification on the morning a bill is due.</li><li>A lock with your fingerprint, your face or the PIN of the phone.</li><li>A copy of the book for each of the last 14 days you used it.</li><li>New versions from inside the app.</li></ul><div class="text"><p>The app is 0.4 MB and needs Android 8 or newer. It is not in the Play Store, so Android asks once whether your browser may install it.</p><p><a class="pill dark" href="https://github.com/NodeNexus/SBETS/releases/latest/download/sbets.apk">Download the Android app</a></p></div></div>
 </section>
 <section class="part wrap" id="build">
 <div class="side"><h2>Run it</h2></div>
@@ -37,19 +45,22 @@
 <pre tabindex="0"><code>git clone https://github.com/NodeNexus/SBETS.git
 cd SBETS
 npx serve .</code></pre>
-</div></li><li><div>Open the address it prints. There is nothing to install and no server part. The camera needs https or <code>localhost</code>.</div></li></ol></div>
+</div></li><li><div>Open the address it prints. There is nothing to install and nothing to build. The camera needs https or <code>localhost</code>.</div></li><li><div><p>The Android app is in the <code>android</code> folder:</p>
+<pre tabindex="0"><code>cd android
+./gradlew assembleDebug</code></pre>
+</div></li></ol></div>
 </section>
 <section class="part wrap">
 <div class="side"><h2>How it works</h2></div>
-<div><div class="text"><p>A UPI code is a link such as <code>upi://pay?pa=shop@bank&amp;pn=Shop&amp;am=120</code>. SBETS reads the name and the amount from it and guesses the category from the name. You see everything before it is saved.</p></div></div>
+<div><div class="text"><p>A UPI code is a link such as <code>upi://pay?pa=shop@bank&amp;pn=Shop&amp;am=120</code>. SBETS hands it to your UPI app exactly as the shop made it, because shop codes carry references that the bank checks.</p><p>The book itself is plain JavaScript without any page code, so all of it can be tested with Node. Amounts are whole paise, so nothing is lost to rounding. The pages are made with Preact and have no build step.</p><p>The Android app shows the same files from inside the app and answers every other address with &quot;not found&quot;. Only the updater reaches the network. It installs a file only when the size, the checksum and the signature are right.</p></div></div>
 </section>
 <section class="part wrap">
 <div class="side"><h2>Good to know</h2></div>
-<div><ul class="lines"><li>SBETS cannot see whether a payment went through. Save the entry after you paid.</li><li>The book is in one browser on one device. Save a CSV now and then as a backup.</li><li>Reading codes with the camera needs a browser with a barcode reader, such as Chrome on Android. Pasting a link works everywhere.</li></ul></div>
+<div><ul class="lines"><li>SBETS cannot see your bank account. When your UPI app does not say whether a payment went through, SBETS asks you.</li><li>Some UPI apps refuse payments that start in another app. Then scan the code in your UPI app and write the payment in afterwards.</li><li>The book is only on your device. Save a backup now and then.</li></ul></div>
 </section>
 <section class="part wrap">
 <div class="side"><h2>Tested</h2></div>
-<div><div class="text"><p>12 tests for reading codes, money without rounding errors, months, budgets and CSV files.</p></div><pre tabindex="0"><code>node --test</code></pre></div>
+<div><div class="text"><p>39 tests for the money, the months, bills, splits, codes, files, and the message and statement formats of Indian banks.</p></div><pre tabindex="0"><code>npm test</code></pre></div>
 </section>
 </main>
 <footer class="end wrap">
